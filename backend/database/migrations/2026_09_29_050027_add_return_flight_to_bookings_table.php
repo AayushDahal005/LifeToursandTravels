@@ -9,9 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('bookings', function (Blueprint $table) {
-            $table->foreignId('return_flight_id')->nullable()->after('flight_id')
-                ->constrained('flights')->onDelete('set null');
-            $table->boolean('is_round_trip')->default(false)->after('return_flight_id');
+            $table->foreignId('return_flight_id')->nullable()
+    ->constrained('flights')->onDelete('set null');
+$table->boolean('is_round_trip')->default(false);
         });
     }
 
