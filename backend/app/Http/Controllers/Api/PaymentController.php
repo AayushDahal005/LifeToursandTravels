@@ -104,7 +104,10 @@ class PaymentController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Invalid response from Khalti',
-                'error'   => $data,
+                'error'   => [
+    'status' => $response->status(),
+    'body'   => Str::limit(strip_tags($response->body()), 300),
+],
             ], 500);
         }
 
